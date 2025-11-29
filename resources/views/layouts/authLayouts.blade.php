@@ -18,7 +18,7 @@
 
 <body>
   
-    <main>
+    <main class="body-gradient">
         {{ $slot }}
     </main>
 

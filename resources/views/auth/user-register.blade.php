@@ -1,12 +1,12 @@
 <div>
-    <div class="login-container">
-        <div class="login-head">
+    <div class="box-container">
+        <div class="box-head">
             <div class="text-start">
                 <h2>SIGNUP</h2>
                 <p class="mb-0">Wellcome in register form</p>
             </div>
         </div>
-        <div class="login-body">
+        <div class="box-body">
             <form action="#" method="POST" wire:submit='save'>
                 <div class="mb-2">
                     <label for="username" class="form-label">Username</label>
@@ -59,7 +59,7 @@
                 </button>
             </form>
         </div>
-        <div class="login-footer">
+        <div class="box-footer">
             <div class="d-block text-center">
                 <p class="mb-0">Have a your account click here</p>
                 <a href="{{ route('login') }}" style="text-decoration: none;">LOGIN</a>

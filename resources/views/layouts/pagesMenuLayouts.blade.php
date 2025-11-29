@@ -1,7 +1,7 @@
 <div>
 
     @auth('users')
-        <div class="d-block text-center bg-light pt-5 pb-3">
+        <div class="d-block text-center bg-white pt-5 pb-3">
             <img src="{{ url('/images/avatar/' . auth('users')->user()->avatar) }}" alt=""
                 class="rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
                 style="width: 64px; height: 64px;">
@@ -10,8 +10,8 @@
         </div>
         <hr class="soft bg-light">
     @else
-        <div class="d-block text-center bg-light p-4">
-            <div class="rounded-circle bg-purple d-inline-flex align-items-center justify-content-center mb-3"
+        <div class="d-block text-center bg-white p-4">
+            <div class="rounded-circle bg-purple-gradient d-inline-flex align-items-center justify-content-center mb-3"
                 style="width: 64px; height: 64px;">
                 <i class="fas fa-user text-white fa-2x"></i>
             </div>

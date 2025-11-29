@@ -1,4 +1,33 @@
-.login-container{
+.body-gradient {
+    width: 100%;
+    height: 100vh;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    overflow: hidden;
+    position: relative;
+}
+
+.body-gradient::before {
+    content: "";
+    position: absolute;
+    background: radial-gradient(
+            circle at 20% 50%,
+            rgba(120, 119, 198, 0.3) 0%,
+            transparent 50%
+        ),
+        radial-gradient(
+            circle at 80% 20%,
+            rgba(255, 255, 255, 0.1) 0%,
+            transparent 50%
+        ),
+        radial-gradient(
+            circle at 40% 80%,
+            rgba(120, 119, 198, 0.2) 0%,
+            transparent 50%
+        );
+    pointer-events: none;
+}
+
+.box-container {
     position: fixed;
     width: 400px;
     height: auto;
@@ -6,21 +35,24 @@
     left: 50%;
     transform: translate(-50%, -50%);
     padding: 1.2rem;
-    box-shadow: 0px 0px 12px #0002;
+    box-shadow: 0px 0px 10px 15px #0001;
+    backdrop-filter: blur(10px);
+    background: rgb(255, 255, 255);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: var(--bs-border-radius-xl);
 }
 
-.login-head{
+.box-head {
     padding-top: 16px;
     padding-bottom: 28px;
 }
 
-
-.login-footer{
+.box-footer {
     padding-top: 24px;
     padding-bottom: 12px;
 }
 
-.other-link-login{
+.other-link-login {
     width: 38px;
     height: 38px;
     border-radius: 50%;
@@ -29,34 +61,52 @@
     background-size: cover;
 }
 
-@media(max-width: 768px){
-    .login-container{
+
+.btn-outline-google {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    background-color: #ffffff;
+    border: 1px solid #91919150;
+    color: #4b4b4b;
+}
+.btn-outline-google:hover {
+    border: 1px solid #db4437;
+    background-color: #db4537eb;
+    color: #ffffff;
+}
+@media (max-width: 768px) {
+    .box-container {
         width: 100%;
         height: 100vh;
         top: 0;
         left: 0;
         transform: none;
-        position: unset;
-        padding: 1.5rem;
+        position: absolute;
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
         overflow-y: scroll;
+        border: 0px;
+        border-radius: 0px;
+        padding-top: 15%;
+        color: #fff;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: unset;
+        box-shadow: none;
     }
-    .login-head{
+    .box-head {
         padding-top: 32px;
         padding-bottom: 32px;
     }
-    .login-footer{
+    .box-footer {
         padding-top: 24px;
         padding-bottom: 32px;
     }
-}
 
-
-.btn-outline-google{
-    border: 1px solid #00000050;
-    color: #000000;
-}
-.btn-outline-google:hover{
-    border: 1px solid #DB4437;
-    background-color: #db4537eb;
-    color: #ffffff;
+    .btn-outline-google:hover {
+        border: 1px solid #db4437;
+        background-color: #db4537eb;
+        color: #ffffff;
+    }
 }

@@ -26,11 +26,12 @@ return new class extends Migration
 
             $table->bigInteger('product_id');
             $table->unsignedBigInteger('order_id');
+
+
             $table->foreign('order_id')
                 ->references('order_id')
-                ->on('products')
-                ->onUpdate('cascade')
-                ->onDelete('restrict');
+                ->on('orders')
+                ->onUpdate('cascade')->onDelete('restrict');
 
             $table->timestamps();
         });

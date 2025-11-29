@@ -56,7 +56,7 @@ class ContentHomePages extends Component
         $data->description = $this->description;
         $data->linked = $this->linked;
         $data->linkedText = $this->linkedText;
-        $data->imagesPath = '/images/pages/home/banner/';
+        $data->imagesPath = '/images/pages/banner/';
         $data->imagesDesktop = $IMGLG;
         $data->imagesMobile = $IMGSM;
         $data->textPosition = $this->textPosition;

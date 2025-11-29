@@ -1,12 +1,12 @@
 <div>
-    <div class="login-container">
-        <div class="login-head">
+    <div class="box-container rounded-4 overflow-hidden">
+        <div class="box-head">
             <div class="text-start">
                 <h2>LOGIN</h2>
                 <p class="mb-0">Wellcome in login form</p>
             </div>
         </div>
-        <div class="login-body">
+        <div class="box-body">
             <form wire:submit='login'>
                 <div class="mb-3">
                     <label for="email" class="form-label">Email address</label>

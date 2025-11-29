@@ -1,6 +1,29 @@
 body {
     font-family: "Nunito", sans-serif;
 }
+.bg-purple-gradient{
+    background: linear-gradient(
+        135deg,
+        rgba(102, 126, 234, 1) 0%,
+        rgba(118, 75, 162, 1) 60%
+    );
+}
+
+.navbar {
+    background-color: #ffffff;
+}
+.navbar-brand {
+    display: flex;
+    background: linear-gradient(
+        135deg,
+        rgba(102, 126, 234, 1) 0%,
+        rgba(118, 75, 162, 1) 60%
+    );
+    -webkit-text-fill-color: transparent;
+    -webkit-background-clip: text;
+    border: 0;
+    font-weight: bold;
+}
 
 .img-shopping-cart {
     background-position: center;
@@ -45,10 +68,17 @@ body {
     background-color: rgb(220, 220, 220);
 }
 
-
 .product-card {
     width: 25rem !important;
     overflow: hidden;
+    border: 1px solid rgb(224, 224, 224);
+    transition: linear all 0.3s;
+}
+.product-card:hover {
+    border: none;
+    transform: translateY(-5px);
+    box-shadow: 0px 0px 15px 5px rgba(0, 0, 0, 0.1);
+    z-index: 999;
 }
 
 .product-card-image {
@@ -59,14 +89,25 @@ body {
 
 @media (max-width: 576px) {
     .product-card {
-        width: 21rem !important;
+        width: 20rem !important;
     }
 }
 
 .ratio-21x8 {
     --bs-aspect-ratio: calc(8 / 21 * 100%);
 }
-
+.ratio-21x75 {
+    --bs-aspect-ratio: calc(7.5 / 21 * 100%);
+}
+.ratio-21x7 {
+    --bs-aspect-ratio: calc(7 / 21 * 100%);
+}
+.ratio-21x6 {
+    --bs-aspect-ratio: calc(6 / 21 * 100%);
+}
+.ratio-21x5 {
+    --bs-aspect-ratio: calc(5 / 21 * 100%);
+}
 .ratio-21x4 {
     --bs-aspect-ratio: calc(4 / 21 * 100%);
 }
@@ -99,13 +140,23 @@ body {
 }
 
 .btn-outline-purple:hover {
-    background: rgb(85, 14, 228);
+    background: #667eea;
+    background: linear-gradient(
+        135deg,
+        rgba(102, 126, 234, 1) 0%,
+        rgba(118, 75, 162, 1) 60%
+    );
     color: #fff;
     transform: translateY(-2px);
 }
 
 .btn-purple {
-    background: rgb(85, 14, 228);
+    background: #667eea;
+    background: linear-gradient(
+        135deg,
+        rgba(102, 126, 234, 1) 0%,
+        rgba(118, 75, 162, 1) 60%
+    );
     color: rgb(255, 255, 255);
     border: 1px solid rgb(85, 14, 228);
     transition: all 0.3s ease;
@@ -128,7 +179,6 @@ body {
 .bg-purple-gradient {
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
 }
-
 
 .footer-gradient {
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
@@ -160,10 +210,10 @@ body {
 }
 .footer-section {
     height: 100%;
-    background: rgba(255, 255, 255, 0.1);
     border-radius: 12px;
     padding: 1.5rem;
     backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.1);
     border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
@@ -187,8 +237,7 @@ body {
     position: relative;
 }
 
-
-.card-how-item{
+.card-how-item {
     padding: 24px;
     border-radius: 8px;
     border: 1px solid rgba(64, 64, 64, 0.2);
@@ -196,7 +245,7 @@ body {
     align-self: stretch;
     height: 100%;
 }
-.card-how{
+.card-how {
     display: flex;
     align-items: center;
     justify-content: center;

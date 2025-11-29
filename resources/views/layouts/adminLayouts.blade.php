@@ -7,6 +7,7 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
 
     <title>Laundrymu - {{ $title ?? '' }}</title>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
     @livewireStyles
     <link rel="stylesheet" href="{{ asset('/assets/app/css/bootstrap.min.css') }}">
     <link rel="stylesheet" href="{{ asset('/assets/icons/css/all.min.css') }}">

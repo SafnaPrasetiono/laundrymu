@@ -19,7 +19,7 @@ class IndexPages extends Component
         $this->dispatch('ordered');
     }
 
-    #[Title('Wellcome to application Laundrymu')]
+    #[Title('Selamat datang di applikasi Laundry')]
     #[Layout('layouts.pagesLayouts')]
     public function render()
     {

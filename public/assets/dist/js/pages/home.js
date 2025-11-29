@@ -1,3 +1,23 @@
+var owls = $("#owl-banner");
+owls.owlCarousel({
+    items: 1,
+    loop: true,
+    lazyLoad:true,
+    margin: 32,
+    dots: true,
+    autoplay: true,
+    autoplayTimeout: 9000,
+    smartSpeed: 800,
+    // animateOut: 'animate__fadeOutLeft',
+    // animateIn: 'animate__fadeInRight',
+});
+$(".customPrevBanner").click(function () {
+    owls.trigger("prev.owl.carousel");
+});
+$(".customNextBanner").click(function () {
+    owls.trigger("next.owl.carousel");
+});
+
 $("#owl-one").owlCarousel({
     // margin: 24,
     merge: true,

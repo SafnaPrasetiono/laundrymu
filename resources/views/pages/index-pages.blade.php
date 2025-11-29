@@ -1,13 +1,77 @@
 @push('style')
     <style>
-        .product-card {
-            width: 25rem !important;
-            overflow: hidden;
+        .owl-container:hover>.btn-owl {
+            display: flex;
+            animation: fadeIn;
+            animation-duration: 0.3s;
+        }
+
+        .btn-owl {
+            display: none;
+            position: absolute;
+            top: 50%;
+            border: 0px;
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            background-color: #ffffff50;
+            z-index: 8;
+            --bs-btn-active-color: #545454;
+            --bs-btn-active-bg: #ffffffce;
+            font-size: 32px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-owl:hover {
+            background-color: #ffffffce;
+        }
+
+        .owl-dots {
+            position: absolute;
+            text-align: center;
+            bottom: 0;
+            left: 50%;
+            transform: translate(-50%,-50%);
+        }
+
+        .owl-dots button.owl-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+            background: #ededed;
+            margin: 0 3px;
+        }
+
+        .owl-dots button.owl-dot.active {
+            background-color: #a0a0a0;
+        }
+
+        .owl-dots button.owl-dot:focus {
+            outline: none;
+        }
+
+        .owl-text{
+            display: flex;
+            align-items: center;
+            padding-left: 3.5rem;
+            padding-right: 3.5rem;
+        }
+        .owl-text-content{
+            width: 50%;
         }
 
         @media (max-width: 576px) {
             .product-card {
-                width: 21rem !important;
+                width: 19rem !important;
+            }
+
+            .btn-owl {
+                width: 42px;
+                height: 42px;
+                font-size: 24px;
             }
         }
     </style>
@@ -16,164 +80,59 @@
 
 <div>
 
+    <div class="banner py-lg-4 bg-white" wire:ignore>
+        <div class="container">
 
-    <div class="content-banners">
-        <div class="d-none d-lg-block">
-            @if ($banner)
-                <div id="CExp" class="carousel slide">
-                    <div class="carousel-indicators">
-                        @foreach ($banner as $index => $item)
-                            <button type="button" data-bs-target="#CExp" data-bs-slide-to="{{ $index }}"
-                                class="active"></button>
-                        @endforeach
-                    </div>
-                    <div class="carousel-inner">
-                        @foreach ($banner as $index => $item)
-                            <div class="carousel-item ratio ratio-21x9 @if ($index == 0) active @endif">
-                                <img src="{{ $item->imagesPath . $item->imagesDesktop }}"
-                                    alt="{{ $item->imagesDesktop }}" class="img-fluid"
-                                    style="object-position: center; object-fit:cover;">
-
-                                <div
-                                    class="d-flex align-items-center @if ($item->textPosition == 'right') justify-content-end @elseif($item->textPosition == 'center') justify-content-center @endif">
-                                    <div class="container">
-                                        <div class="row">
-
-                                            <div class="col-7">
-                                                <div
-                                                    class="mt-4 pe-4 @if ($item->textColor == 'light') text-light @endif @if ($item->textPosition == 'right') text-end @elseif($item->textPosition == 'center') text-center @endif">
-                                                    <div class="mb-2 display-5 fw-bold">
-                                                        {{ $item->title }}
-                                                    </div>
-                                                    <div class="mb-3 fs-3 fw-light w-75">
-                                                        {{ $item->description }}
-                                                    </div>
-                                                    @if ($item->linked)
-                                                        <a href="{{ $item->linked }}"
-                                                            class="btn @if ($item->textColor == 'light') btn-outline-light @else btn-outline-dark @endif btn-lg px-4">{{ $item->linkedText }}</a>
-                                                    @endif
-                                                </div>
-                                            </div>
+            <div class="owl-container position-relative">
+                <div id="owl-banner" class="owl-carousel owl-them rounded-5 overflow-hidden">
+                    @foreach ($banner as $index => $item)
+                        <div class="item">
+                            <div class="ratio ratio-21x75 rounded-5 overflow-hidden d-none d-lg-block">
+                                <img src="{{ $item->imagesPath . $item->imagesDesktop }}" alt="{{ $item->imagesDesktop }}" class="object-fit">
+                                <div class="owl-text @if ($item->textPosition == 'right') justify-content-end @elseif($item->textPosition == 'center') justify-content-center @endif">
+                                    <div class="owl-text-content @if ($item->textColor == 'light') text-light @endif @if ($item->textPosition == 'right') text-end @elseif($item->textPosition == 'center') text-center @endif">
+                                        <div class="mb-2 fs-1 lh-1 fw-bold">
+                                            {{ $item->title }}
                                         </div>
+                                        <div class="mb-3 fs-5 fw-light w-75 mb-4">
+                                            {{ $item->description }}
+                                        </div>
+                                        @if ($item->linked)
+                                            <a href="{{ $item->linked }}"
+                                                class="btn @if ($item->textColor == 'light') btn-outline-light @else btn-outline-dark @endif btn-lg px-4">{{ $item->linkedText }}</a>
+                                        @endif
                                     </div>
                                 </div>
-
-
                             </div>
-                        @endforeach
-                    </div>
-                    <button class="carousel-control-prev" type="button" data-bs-target="#CExp" data-bs-slide="prev"
-                        style="width: 5%!important">
-                        <i class="fas fa-angle-left fa-2x fa-fw"></i>
-                    </button>
-                    <button class="carousel-control-next" type="button" data-bs-target="#CExp" data-bs-slide="next"
-                        style="width: 5%!important">
-                        <i class="fas fa-angle-right fa-2x fa-fw"></i>
-                    </button>
-                </div>
-            @else
-                <div id="CExp" class="carousel slide">
-                    <div class="carousel-indicators">
-                        <button type="button" data-bs-target="#CExp" data-bs-slide-to="0" class="active"></button>
-                        <button type="button" data-bs-target="#CExp" data-bs-slide-to="1"></button>
-                    </div>
-                    <div class="carousel-inner rounded overflow-hidden">
-                        <div class="carousel-item active">
-                            <div class="d-block bg-secondary ratio ratio-21x9"></div>
-                            <div class="carousel-caption d-none d-md-block">
-                                <h5>First slide label</h5>
-                                <p>Some representative placeholder content for the first slide.</p>
-                            </div>
-                        </div>
-                        <div class="carousel-item">
-                            <div class="d-block bg-secondary ratio ratio-21x9"></div>
-                            <div class="carousel-caption d-none d-md-block">
-                                <h5>Second slide label</h5>
-                                <p>Some representative placeholder content for the second slide.</p>
-                            </div>
-                        </div>
-                    </div>
-                    <button class="carousel-control-prev" type="button" data-bs-target="#CExp" data-bs-slide="prev">
-                        <i class="fas fa-arrow-left fa-2x fa-fw"></i>
-                    </button>
-                    <button class="carousel-control-next" type="button" data-bs-target="#CExp" data-bs-slide="next">
-                        <i class="fas fa-arrow-right fa-2x fa-fw"></i>
-                    </button>
-                </div>
-            @endif
-        </div>
-
-        <div class="d-lg-none">
-            @if ($banner)
-                <div id="CExpMobile" class="carousel slide">
-                    <div class="carousel-inner">
-                        @foreach ($banner as $index => $item)
-                            <div class="carousel-item ratio ratio-4x3 @if ($index == 0) active @endif">
-                                <img src="{{ $item->imagesPath . $item->imagesMobile }}" alt="{{ $item->imagesMobile }}"
-                                    class="img-fluid" style="object-position: center; object-fit:cover;">
+                            <div class="ratio ratio-4x3 rounded-5 overflow-hidden d-block d-lg-none">
+                                <img src="{{ $item->imagesPath . $item->imagesMobile }}" alt="{{ $item->imagesMobile }}" class="object-fit">
                                 <div class="d-flex align-items-end justify-content-center">
                                     <div
-                                        class="text-center px-3 pb-4 @if ($item->textColor == 'light') text-light @endif">
-                                        <h5 class="mb-2 fw-bold">
+                                        class="text-center w-75 px-3 pb-4 @if ($item->textColor == 'light') text-light @endif">
+                                        <p class="mb-3 fw-bold">
                                             {{ $item->title }}
-                                        </h5>
-                                        <p class="mb-0">
-                                            {{ $item->description }}
                                         </p>
                                     </div>
                                 </div>
                             </div>
-                        @endforeach
-                    </div>
-                    <button class="carousel-control-prev" type="button" data-bs-target="#CExpMobile"
-                        data-bs-slide="prev">
-                        <i class="fas fa-angle-left fa-2x fa-fw"></i>
-                    </button>
-                    <button class="carousel-control-next" type="button" data-bs-target="#CExpMobile"
-                        data-bs-slide="next">
-                        <i class="fas fa-angle-right fa-2x fa-fw"></i>
-                    </button>
-                </div>
-            @else
-                <div id="CExpMobile" class="carousel slide">
-                    <div class="carousel-indicators">
-                        <button type="button" data-bs-target="#CExpMobile" data-bs-slide-to="0"
-                            class="active"></button>
-                        <button type="button" data-bs-target="#CExpMobile" data-bs-slide-to="1"></button>
-                    </div>
-                    <div class="carousel-inner rounded overflow-hidden">
-                        <div class="carousel-item active">
-                            <div class="d-block bg-secondary ratio ratio-21x9"></div>
-                            <div class="carousel-caption d-none d-md-block">
-                                <h5>First slide label</h5>
-                                <p>Some representative placeholder content for the first slide.</p>
-                            </div>
                         </div>
-                        <div class="carousel-item">
-                            <div class="d-block bg-secondary ratio ratio-21x9"></div>
-                            <div class="carousel-caption d-none d-md-block">
-                                <h5>Second slide label</h5>
-                                <p>Some representative placeholder content for the second slide.</p>
-                            </div>
-                        </div>
-                    </div>
-                    <button class="carousel-control-prev" type="button" data-bs-target="#CExpMobile"
-                        data-bs-slide="prev">
-                        <i class="fas fa-arrow-left fa-2x fa-fw"></i>
-                    </button>
-                    <button class="carousel-control-next" type="button" data-bs-target="#CExpMobile"
-                        data-bs-slide="next">
-                        <i class="fas fa-arrow-right fa-2x fa-fw"></i>
-                    </button>
+                    @endforeach
                 </div>
-            @endif
+                <div class="customPrevBanner btn btn-owl start-0">
+                    <i class="fad fa-angle-left fa-fw"></i>
+                </div>
+                <div class="customNextBanner btn btn-owl start-100">
+                    <i class="fad fa-angle-right fa-fw"></i>
+                </div>
+            </div>
+
         </div>
     </div>
 
 
-    <div class="pt-5 pb-4 py-md-5" wire:ignore>
+    <div class="py-4 pb-md-5" wire:ignore>
         <div class="container pt-2 pb-5">
-            <div class="d-block mb-5">
+            <div class="d-block">
                 <h2 class="fw-bold mb-0">Pake Murah Laundry</h2>
                 <p class="mb-0">Lorem ipsum sint excepturi architecto
                     voluptatibus praesentium unde voluptas animi.</p>
@@ -185,12 +144,10 @@
                     <div class="owl-stage">
 
                         @foreach ($product as $index => $item)
-                            <div class="owl-item align-self-stretch">
-                                <div class="card product-card">
+                            <div class="owl-item align-self-stretch pt-5 pb-3">
+                                <div class="card product-card rounded-4">
                                     <div class="ratio ratio-4x3">
-                                        <img src="/images/product/{{ $item->images }}" alt="{{ $item->images }}"
-                                            width="100%" height="100vh"
-                                            style="object-fit: cover; object-position: center;">
+                                        <img src="/images/product/{{ $item->images }}" alt="{{ $item->images }}" class="object-fit">
                                     </div>
                                     <div class="card-body py-4">
                                         <div class="card-titles mb-2">
@@ -207,21 +164,18 @@
                                                 </div>
                                                 <div class="d-flex align-items-end">
                                                     <span class="fs-4 mb-1">Rp.</span>
-                                                    <span
-                                                        class="fw-bold fs-1">{{ number_format($item->price) }}</span>
+                                                    <span class="fw-bold fs-1">{{ number_format($item->price) }}</span>
                                                     <span class="fs-4 mb-1">/Kg</span>
                                                 </div>
                                             @else
                                                 <div class="d-flex align-items-end" style="padding-top: 2rem">
                                                     <span class="fs-4 mb-1">Rp.</span>
-                                                    <span
-                                                        class="fw-bold fs-1">{{ number_format($item->price) }}</span>
+                                                    <span class="fw-bold fs-1">{{ number_format($item->price) }}</span>
                                                     <span class="fs-4 mb-1">/Kg</span>
                                                 </div>
                                             @endif
                                         </div>
-                                        <button type="button" wire:click='order({{ $item->product_id }})'
-                                            class="btn btn-outline-primary btn-lg w-100 mb-4">Pilih paket</button>
+                                        <button type="button" wire:click='order({{ $item->product_id }})' class="btn btn-outline-purple btn-lg w-100 mb-3">Pilih paket</button>
                                         <hr class="soft">
                                         <ul style="list-style: none" class="px-2">
                                             @foreach ($item->description_list as $items)
@@ -283,7 +237,6 @@
             </div>
         </div>
     </div>
-
 
     {{-- <div class="py-5">
         <div class="container">
@@ -370,7 +323,7 @@
     </div>
 
     <div class="py-5" wire:ignore>
-        <div class="container py-4">
+        <div class="container pt-2">
             <div class="title-testimony mb-4">
                 <h2 class="fw-bold">Cara Transaksi LaundryMu</h2>
                 <p>Proses laundry yang mudah dan praktis dalam 4 langkah sederhana.</p>

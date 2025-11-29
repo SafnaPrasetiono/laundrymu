@@ -3,13 +3,24 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+
+    <meta name="author" content="safna prasetiono">
+    <meta name="description" content="Laundrymu merupakan applikasi pelayanan pencuci pakaian dan juga e-commerce produk detergen terbaik seindonesia">
+    <meta name="keywords" content="laundrymu, laundrymu.site, laundry, applikasi laundry, laundry pakaian, laundry murah, laundry indonesia" type="application/rss+xml" title="laundrymu - applikasi laundry terbaik indonesia » Feed">
+    <link rel="alternate" type="application/rss+xml" title="laundrymu - applikasi laundry terbaik indonesia » Comments Feed">
+
+    <meta name="msapplication-navbutton-color" content="#ffffff" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="#ffffff" />
+    <link rel="icon" type="image/png" href="{{asset('/images/icons/logo/laundrymu.png')}}" />
+
 
     <title>Laundrymu - {{ $title ?? '' }}</title>
     <link rel="stylesheet" href="{{ asset('/assets/app/css/bootstrap.min.css') }}">
     <link rel="stylesheet" href="{{ asset('/assets/icons/css/all.min.css') }}">
     <link rel="stylesheet" href="{{ asset('/assets/dist/css/pages/index.css') }}">
+    <link rel="stylesheet" href="{{ asset('/assets/dist/css/pages/animated.css') }}">
     <link rel="stylesheet" href="{{ asset('/assets/OwlCarousel/css/owl.carousel.min.css') }}">
     <link rel="stylesheet" href="{{ asset('/assets/OwlCarousel/css/owl.theme.default.min.css') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,12 +33,10 @@
 </head>
 
 <body>
-    <nav class="navbar navbar-expand-lg bg-body-tertiary">
+    
+    <nav class="navbar navbar-expand-lg">
         <div class="container">
-            <a class="navbar-brand fw-bold d-flex border-0" href="{{ route('index') }}">
-                <span class="text-purple">Laundry</span>
-                <span class="text-dark">Mu</span>
-            </a>
+            <a class="navbar-brand fs-4" href="{{ route('index') }}">LaundryMu</a>
             <a class="btn position-relative link-dark d-lg-none ms-auto" href="{{ route('order') }}">
                 <i class="fas fa-shopping-cart fa-sm fa-fw" aria-hidden="true"></i>
                 @if (session('cart') && count(session('cart')) > 0)
@@ -45,13 +54,13 @@
             <div class="collapse navbar-collapse" id="navbarSupportedContent">
                 <ul class="navbar-nav gap-2 align-items-stretch ms-lg-auto">
                     <li class="nav-item align-self-lg-center">
-                        <a class="nav-link active" aria-current="page" href="{{ route('index') }}">Home</a>
+                        <a class="nav-link active" aria-current="page" href="{{ route('index') }}">Beranda</a>
                     </li>
                     <li class="nav-item align-self-lg-center">
-                        <a class="nav-link" href="{{ route('product') }}">Product</a>
+                        <a class="nav-link" href="{{ route('product') }}">Produk</a>
                     </li>
                     <li class="nav-item align-self-lg-center">
-                        <a class="nav-link" href="{{ route('about') }}">Aboutme</a>
+                        <a class="nav-link" href="{{ route('about') }}">Tentang Kami</a>
                     </li>
                     <li class="nav-item align-self-lg-center d-none d-lg-inline-block">
                         <a class="nav-link position-relative link-dark" href="{{ route('order') }}">
@@ -96,6 +105,7 @@
             </div>
         </div>
     </nav>
+
     <main>
         {{ $slot }}
     </main>
@@ -132,12 +142,10 @@
                                 <div class="footer-section">
                                     <p class="fw-bold">Member Part</p>
                                     <ul class="nav flex-column">
-                                        <a class="nav-link footer-link" href="#">Masuk</a>
-                                        <a class="nav-link footer-link" href="#">Daftar</a>
-                                        <a class="nav-link footer-link" href="#">Join
-                                            Instagram</a>
-                                        <a class="nav-link footer-link" href="#">Join
-                                            Facebook</a>
+                                        <a class="nav-link footer-link" href="{{route('login')}}">Masuk</a>
+                                        <a class="nav-link footer-link" href="{{route('signup')}}">Daftar</a>
+                                        <a class="nav-link footer-link" href="#">Join Instagram</a>
+                                        <a class="nav-link footer-link" href="#">Join Facebook</a>
                                     </ul>
                                 </div>
                             </div>

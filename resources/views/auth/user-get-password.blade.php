@@ -1,14 +1,14 @@
 <div>
 
     @if ($alert === 0)
-        <div class="login-container">
-            <div class="login-head">
+        <div class="box-container">
+            <div class="box-head">
                 <div class="text-start">
                     <h2>Password</h2>
                     <p class="mb-0">Selamat datang di applikasi laundrymu</p>
                 </div>
             </div>
-            <div class="login-body mb-3">
+            <div class="box-body mb-3">
                 <form wire:submit="changeds">
                     <div class="mb-2">
                         <label for="email" class="form-label">Email address</label>

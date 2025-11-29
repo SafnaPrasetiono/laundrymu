@@ -1,12 +1,12 @@
 <div>
-    <div class="login-container">
-        <div class="login-head">
+    <div class="box-container">
+        <div class="box-head">
             <div class="text-start">
                 <h2>LOGIN</h2>
                 <p class="mb-0">Wellcome in login form</p>
             </div>
         </div>
-        <div class="login-body mb-3">
+        <div class="box-body mb-3">
             <form wire:submit="login">
                 <div class="mb-2">
                     <label for="email" class="form-label">Email address</label>
@@ -45,7 +45,7 @@
             <span class="mx-3">OR</span>
             <hr class="soft m-0" style="width: 30px">
         </div>
-        <div class="login-footer pt-0">
+        <div class="box-footer pt-0">
             <button class="btn btn-outline-google w-100 mb-4" wire:click='loginWithGoogle'>
                 <img src="{{ url('/images/icons/google.png') }}" alt="google" class="rounded-circle" width="24px"
                     height="24px">
@@ -69,7 +69,7 @@
         window.addEventListener('message', function(event) {
             if (event.origin !== window.location.origin) return;
 
-            if (event.data === 'google-login-success') {
+            if (event.data === 'google-box-success') {
                 // Redirect setelah login sukses
                 window.location.href = "{{route('index')}}";
             }
